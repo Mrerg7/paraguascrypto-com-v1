@@ -66,9 +66,9 @@
   }
 
   .hero-title {
-    font-size: clamp(2.35rem, 11vw, 5.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.045em;
+    font-size: clamp(2rem, 8.8vw, 5.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
   }
 
   .indigo-gradient {
