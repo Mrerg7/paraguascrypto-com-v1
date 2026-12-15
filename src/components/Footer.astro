@@ -3,12 +3,11 @@ import { ACQUISITION_MAILTO, SITE } from '../consts';
 import AcquisitionCTA from './AcquisitionCTA.astro';
 
 interface Props {
-  disclaimer: string;
+  disclaimer?: string;
   lang?: 'en' | 'es';
 }
 
-const { disclaimer, lang = 'en' } = Astro.props;
-const year = new Date().getFullYear();
+const { disclaimer = SITE.legalNotice, lang = 'en' } = Astro.props;
 const es = lang === 'es';
 ---
 
@@ -19,15 +18,15 @@ const es = lang === 'es';
       <div class="relative grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
         <div>
           <p class="mb-3 text-xs font-black uppercase tracking-[3px] text-indigo-400">
-            {es ? 'Adquisición' : 'Domain acquisition'}
+            {es ? 'Adquisición de dominio' : 'Domain acquisition'}
           </p>
           <h2 class="font-display text-3xl tracking-tight text-white sm:text-4xl md:text-5xl">
             {SITE.name} {es ? 'está en venta' : 'is for sale'}
           </h2>
           <p class="mt-5 max-w-xl text-base text-zinc-400 sm:text-lg">
             {es
-              ? `Precio de salida ${SITE.askingPriceLabel} USD. Transferencia con Escrow.com. Un activo, un contacto.`
-              : `Asking price ${SITE.askingPriceLabel} USD. Escrow.com transfer. One asset. One point of contact.`}
+              ? 'Se consideran ofertas serias (Serious offers considered). Venta únicamente del dominio, cerrada mediante un proveedor de depósito en garantía elegido por comprador y vendedor.'
+              : 'Serious offers considered. Domain-only sale closed through an escrow provider chosen by buyer and seller.'}
           </p>
           <p class="mt-6 font-mono text-sm text-indigo-300">
             <a href={ACQUISITION_MAILTO} class="no-underline transition-colors hover:text-white">
@@ -38,38 +37,46 @@ const es = lang === 'es';
 
         <div class="flex flex-col gap-3">
           <AcquisitionCTA
-            label={es ? 'Enviar consulta' : 'Submit an inquiry'}
+            label={es ? 'Enviar consulta por correo' : 'Email an inquiry'}
             variant="accent"
             class="w-full"
             icon="envelope"
-            href={es ? '/es/#consultar' : '/acquire/'}
+            href={ACQUISITION_MAILTO}
           />
           <a
             href="/faq/"
             class="inline-flex min-h-12 w-full items-center justify-center rounded-3xl border border-white/20 px-6 py-3 text-sm font-semibold text-zinc-300 no-underline transition hover:border-white/50 hover:text-white"
           >
-            {es ? 'Preguntas de compradores' : 'Buyer questions'}
+            {es ? 'Preguntas frecuentes' : 'Buyer questions'}
           </a>
         </div>
       </div>
     </div>
 
-    <p class="mx-auto mt-12 max-w-4xl text-center text-xs leading-relaxed text-zinc-500">
+    {es && (
+      <p class="mx-auto mt-10 max-w-4xl text-center text-xs leading-relaxed text-zinc-400">
+        Vista previa ilustrativa creada únicamente para presentar el dominio paraguascrypto.com en venta. No es un negocio en operación ni ofrece servicios, asesoría financiera, fiscal o legal, ni una oferta de valores. Venta únicamente del dominio mediante un proveedor de depósito en garantía elegido por comprador y vendedor.
+      </p>
+    )}
+
+    <p class="mx-auto mt-6 max-w-4xl text-center text-xs leading-relaxed text-zinc-500">
       {disclaimer}
     </p>
 
     <nav class="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-zinc-400" aria-label="Footer">
       <a href="/" class="no-underline hover:text-white">Home</a>
-      <a href="/acquire/" class="no-underline hover:text-white">{es ? 'Comprar' : 'Acquire'}</a>
+      <a href="/acquire/" class="no-underline hover:text-white">{es ? 'Adquirir' : 'Acquire'}</a>
       <a href="/brand/" class="no-underline hover:text-white">{es ? 'La marca' : 'The brand'}</a>
       <a href="/faq/" class="no-underline hover:text-white">FAQ</a>
+      <a href="/legal/" class="no-underline hover:text-white">{es ? 'Aviso legal' : 'Legal'}</a>
       <a href="/es/" class="no-underline hover:text-white" hrefLang="es">Español</a>
+      <a href={SITE.twin.url} class="no-underline text-indigo-300 hover:text-white">{SITE.twin.label} ↗</a>
       <a href={ACQUISITION_MAILTO} class="no-underline hover:text-white">{SITE.acquisitionEmail}</a>
     </nav>
 
     <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 md:flex-row">
-      <div>&copy; {year} {SITE.name} — {es ? 'Dominio premium en venta' : 'Premium domain for sale'}</div>
-      <div class="uppercase tracking-wider text-zinc-600">Updated {SITE.updated}</div>
+      <div>&copy; 2026 {SITE.name}. All rights reserved.</div>
+      <div class="uppercase tracking-wider text-zinc-600">{SITE.askingLine}</div>
     </div>
   </div>
 </footer>

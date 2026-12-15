@@ -9,7 +9,6 @@ interface Props {
   lang?: 'en' | 'es';
   robots?: string;
   jsonLd?: unknown;
-  preloadHero?: boolean;
   showSticky?: boolean;
 }
 
@@ -19,7 +18,6 @@ const {
   lang = 'en',
   robots,
   jsonLd,
-  preloadHero = false,
   showSticky = true,
 } = Astro.props;
 ---
@@ -34,7 +32,6 @@ const {
       lang={lang}
       robots={robots}
       jsonLd={jsonLd}
-      preloadHero={preloadHero}
     />
   </head>
   <body class="overflow-x-hidden pb-[4.75rem] md:pb-0">

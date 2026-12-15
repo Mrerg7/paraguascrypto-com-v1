@@ -4,9 +4,9 @@ import AcquisitionCTA from '../components/AcquisitionCTA.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import Nav from '../components/Nav.astro';
-import { SITE } from '../consts';
+import { ACQUISITION_MAILTO, SITE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { graph, organizationNode, productNode, webPageNode, websiteNode } from '../lib/schema';
+import { graph, productNode, webPageNode, websiteNode } from '../lib/schema';
 
 const siteEntry = await getEntry('site', 'default');
 if (!siteEntry) throw new Error('Site config missing');
@@ -16,7 +16,6 @@ const reasons = (await getCollection('reasons')).sort((a, b) => a.data.number - 
 
 const jsonLd = graph([
   websiteNode(),
-  organizationNode(),
   productNode(),
   webPageNode({
     path: '/',
@@ -27,22 +26,22 @@ const jsonLd = graph([
 ]);
 
 const steps = [
-  { n: '1', title: 'Inquire', body: 'Name, email, and your offer. A reply comes from sales@desertrich.com.' },
-  { n: '2', title: 'Escrow', body: 'Terms lock on Escrow.com, or another escrow desk both sides accept.' },
-  { n: '3', title: 'Transfer', body: 'Domain push and DNS control after funds clear. Usually a few business days.' },
+  { n: '1', title: 'Inquire', body: 'Email your name, proposed offer, and intended use to sales@desertrich.com.' },
+  { n: '2', title: 'Escrow', body: 'Terms close through an escrow provider chosen by buyer and seller.' },
+  { n: '3', title: 'Transfer', body: 'Domain push and DNS control transfer once escrow confirms cleared funds.' },
 ];
 ---
 
-<BaseLayout jsonLd={jsonLd} preloadHero>
+<BaseLayout jsonLd={jsonLd}>
   <Nav />
 
   <main>
-    <header class="hero-bg relative flex items-center pt-20 sm:min-h-[100dvh] sm:pt-16">
+    <header class="hero-bg relative flex items-center pt-20 sm:min-h-[92dvh] sm:pt-16">
       <div class="mx-auto max-w-screen-xl px-4 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-12">
         <div class="max-w-5xl">
           <div class="mb-6 inline-flex items-center gap-x-2 rounded-3xl border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-md sm:mb-8 sm:px-4">
             <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-            <span class="text-[11px] font-semibold uppercase tracking-[1.4px] text-emerald-400 sm:text-xs">Premium .com for sale · Available now</span>
+            <span class="text-[11px] font-semibold uppercase tracking-[1.4px] text-emerald-400 sm:text-xs">Illustrative Concept · Domain for Sale</span>
           </div>
 
           <h1 class="hero-title font-display max-w-4xl font-extrabold">
@@ -55,14 +54,14 @@ const steps = [
           </p>
 
           <p class="mb-8 mt-3 max-w-2xl text-base font-light leading-snug tracking-tight text-zinc-300 sm:text-2xl">
-            The .com that means protection, coverage, and one roof over a crypto brand. Asking price
-            <strong class="font-semibold text-white">{SITE.askingPriceLabel}</strong>.
+            The .com that means protection, coverage, and one roof over a crypto brand.
+            <strong class="font-semibold text-white"> {SITE.askingLine}.</strong>
           </p>
 
           <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-            <AcquisitionCTA label="Acquire for $27,500" variant="white" icon="arrow-right-long" href="/acquire/" />
-            <a href="#meaning" class="inline-flex min-h-12 items-center justify-center rounded-3xl border border-white/30 px-7 py-3.5 text-base font-semibold text-white no-underline transition hover:bg-white/5">
-              Why this name
+            <AcquisitionCTA label="Acquire this domain" variant="white" icon="arrow-right-long" href="/acquire/" />
+            <a href={ACQUISITION_MAILTO} class="inline-flex min-h-12 items-center justify-center rounded-3xl border border-white/30 px-7 py-3.5 text-base font-semibold text-white no-underline transition hover:bg-white/5">
+              Email sales@desertrich.com
             </a>
           </div>
 
@@ -73,7 +72,7 @@ const steps = [
             </li>
             <li class="flex items-center gap-x-2">
               <Icon name="check" class="h-4 w-4 text-emerald-400" />
-              <span>Escrow.com transfer</span>
+              <span>Closed through an escrow provider chosen by buyer and seller</span>
             </li>
           </ul>
         </div>
@@ -105,12 +104,12 @@ const steps = [
           <div>
             <div class="space-y-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
               <p>"Paraguas" is the Spanish word for <strong class="text-white">umbrella</strong> — shelter and full coverage, understood across the Spanish-speaking world.</p>
-              <p>It is not a misspelling of Paraguay. The name is paraguas + crypto: a brand that says safety without borrowing a country.</p>
+              <p>It is not a misspelling of Paraguay. The name is paraguas + crypto: a brand that signals shelter without borrowing a country.</p>
             </div>
             <ul class="mt-6 space-y-4 text-base sm:text-lg">
               <li class="flex items-start gap-x-3">
                 <Icon name="circle-check" class="mt-1 h-4 w-4 shrink-0 text-indigo-400" />
-                <span><strong>Protection</strong> — a signal buyers and users already understand</span>
+                <span><strong>Protection</strong> — a signal teams and everyday users already understand</span>
               </li>
               <li class="flex items-start gap-x-3">
                 <Icon name="circle-check" class="mt-1 h-4 w-4 shrink-0 text-indigo-400" />
@@ -128,7 +127,7 @@ const steps = [
             <div class="font-mono text-xs tracking-widest text-indigo-400">pah-RAH-gwahs · KRYP-toh</div>
             <div class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Paraguas = umbrella</div>
             <p class="mt-4 border-t border-zinc-700 pt-4 text-zinc-400">
-              In a market built on volatility, the brands that win sound like shelter. This .com already says that in two languages.
+              In a market built on volatility, memorable brands sound like shelter. This .com already says that in two languages.
             </p>
             <a href="/es/" class="mt-6 inline-flex text-sm font-semibold text-indigo-300 no-underline hover:text-white" hrefLang="es">Leer en español →</a>
           </div>
@@ -140,19 +139,19 @@ const steps = [
       <div class="mx-auto max-w-screen-xl px-4 sm:px-6">
         <div class="mx-auto max-w-4xl">
           <div class="mb-8 text-center sm:mb-12">
-            <div class="mb-4 inline-block rounded-3xl bg-indigo-400/10 px-4 py-1 text-xs font-bold tracking-[2px] text-indigo-400">THE MARKET</div>
-            <h2 class="section-header">In crypto, everyone needs an <span class="indigo-gradient">umbrella</span>.</h2>
+            <div class="mb-4 inline-block rounded-3xl bg-indigo-400/10 px-4 py-1 text-xs font-bold tracking-[2px] text-indigo-400">THE CONCEPT</div>
+            <h2 class="section-header">In crypto, clarity needs an <span class="indigo-gradient">umbrella</span>.</h2>
           </div>
           <div class="space-y-4 text-base leading-relaxed text-zinc-300 sm:text-lg">
-            <p>Users hold wallets, chains, and protocols that do not talk to each other. Projects carry security risk, regulatory fog, and drawdowns. Institutions ask for one counterparty that covers the stack.</p>
-            <p>The names that get remembered are the ones that promise <strong class="text-white">shelter</strong> — insurance, custody, hedging, or a multi-product roof. Paraguascrypto.com is that sentence, already registered as a .com.</p>
+            <p>Users navigate wallets, chains, and protocols that rarely speak the same language. Projects face security threats, operational complexity, and sudden drawdowns. Organizations look for clear names that bring order to the stack.</p>
+            <p>The names that endure are the ones built around <strong class="text-white">shelter</strong> — coverage education, self-custody tooling, risk frameworks, or a multi-product roof. Paraguascrypto.com is that idea, already anchored as a .com.</p>
           </div>
           <div class="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
             {[
-              ['Risk', 'Management'],
+              ['Risk', 'Frameworks'],
               ['Security', 'First'],
               ['Unity', 'Across chains'],
-              ['Trust', 'Over time'],
+              ['Clarity', 'In two languages'],
             ].map(([title, sub]) => (
               <div class="rounded-2xl border border-zinc-800 bg-zinc-950 p-4 text-center sm:p-6">
                 <div class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{title}</div>
@@ -164,11 +163,11 @@ const steps = [
       </div>
     </section>
 
-    <section id="why-premium" class="mx-auto max-w-screen-xl px-4 pb-16 pt-16 sm:px-6 sm:pt-20">
+    <section id="why-this-name" class="mx-auto max-w-screen-xl px-4 pb-16 pt-16 sm:px-6 sm:pt-20">
       <div class="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
-        <div class="mb-4 inline-block rounded-3xl bg-indigo-400/10 px-4 py-1 text-xs font-bold tracking-[2px] text-indigo-400">WHY THIS PRICE</div>
-        <h2 class="section-header">Why buyers pay for a name that already <span class="indigo-gradient">means the category</span></h2>
-        <p class="mt-5 text-lg text-zinc-400">Asking price {SITE.askingPriceLabel}. The .com is ownable, sayable, and specific. You are not buying a syllable. You are buying the metaphor.</p>
+        <div class="mb-4 inline-block rounded-3xl bg-indigo-400/10 px-4 py-1 text-xs font-bold tracking-[2px] text-indigo-400">WHY THIS NAME</div>
+        <h2 class="section-header">A brand that already <span class="indigo-gradient">means the category</span></h2>
+        <p class="mt-5 text-lg text-zinc-400">{SITE.askingLine}. The .com is ownable, sayable, and specific—built directly on a universal visual metaphor.</p>
       </div>
 
       <div class="mx-auto grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -187,9 +186,9 @@ const steps = [
     <section id="use-cases" class="border-y border-zinc-800 bg-zinc-900 py-16 sm:py-20">
       <div class="mx-auto max-w-screen-xl px-4 sm:px-6">
         <div class="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
-          <div class="mb-4 inline-block rounded-3xl bg-indigo-400/10 px-4 py-1 text-xs font-bold tracking-[2px] text-indigo-400">WHO IT FITS</div>
+          <div class="mb-4 inline-block rounded-3xl bg-indigo-400/10 px-4 py-1 text-xs font-bold tracking-[2px] text-indigo-400">ILLUSTRATIVE FIT</div>
           <h2 class="section-header">Built for platforms that cover and protect</h2>
-          <p class="mt-3 text-lg text-zinc-400">Use it as the public name the day the transfer lands. No product ships with the domain — the brand does.</p>
+          <p class="mt-3 text-lg text-zinc-400">An illustrative concept preview of what this name could anchor. This is a domain-only sale—no product or service ships with the registration.</p>
         </div>
         <div class="mx-auto grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-3">
           {siteConfig.useCaseCategories.map((useCase, i) => (
@@ -212,7 +211,7 @@ const steps = [
         </div>
         <h2 class="section-header">More than a domain. <span class="indigo-gradient">The umbrella the brand is missing.</span></h2>
         <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-          Generic crypto names are leased attention. <strong class="text-white">paraguascrypto.com</strong> is a position: the shelter in a volatile category, readable in Spanish, ownable in English, and listed at a price a serious acquirer can underwrite today.
+          <strong class="text-white">paraguascrypto.com</strong> holds a clear bilingual position: readable in Spanish, memorable in English, and also paired with companion domain <a href={SITE.twin.url} class="text-indigo-300 underline decoration-indigo-400/40 underline-offset-4 hover:text-white">{SITE.twin.label}</a> for teams seeking both word orders.
         </p>
       </div>
     </section>
@@ -221,7 +220,7 @@ const steps = [
       <div class="mx-auto max-w-screen-xl px-4 sm:px-6">
         <div class="mx-auto max-w-4xl">
           <div class="mb-8 text-center">
-            <div class="mb-4 inline-block rounded-3xl px-4 py-1 text-xs font-extrabold tracking-[1.5px] text-white indigo-glow">HOW TO BUY</div>
+            <div class="mb-4 inline-block rounded-3xl px-4 py-1 text-xs font-extrabold tracking-[1.5px] text-white indigo-glow">HOW ACQUISITION WORKS</div>
             <h2 class="section-header">Three steps. Then the name is yours.</h2>
           </div>
           <ol class="grid gap-4 md:grid-cols-3">
@@ -234,7 +233,7 @@ const steps = [
             ))}
           </ol>
           <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <AcquisitionCTA label={`Start at ${SITE.askingPriceLabel}`} variant="accent" icon="arrow-right" href="/acquire/" />
+            <AcquisitionCTA label="Email an inquiry" variant="accent" icon="arrow-right" href={ACQUISITION_MAILTO} />
             <a href="/faq/" class="inline-flex min-h-12 items-center justify-center rounded-3xl border border-zinc-700 px-6 py-3 text-sm font-semibold text-zinc-300 no-underline hover:text-white">Read the buyer FAQ</a>
           </div>
         </div>

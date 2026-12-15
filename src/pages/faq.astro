@@ -2,7 +2,7 @@
 import { getEntry } from 'astro:content';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
-import { SITE } from '../consts';
+import { ACQUISITION_MAILTO, SITE } from '../consts';
 import { FAQS_EN } from '../data/faq';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { breadcrumbNode, faqNode, graph, productNode, webPageNode, websiteNode } from '../lib/schema';
@@ -10,9 +10,9 @@ import { breadcrumbNode, faqNode, graph, productNode, webPageNode, websiteNode }
 const siteEntry = await getEntry('site', 'default');
 if (!siteEntry) throw new Error('Site config missing');
 
-const title = 'paraguascrypto.com buyer FAQ — price, escrow, and meaning';
+const title = 'paraguascrypto.com buyer FAQ — escrow, transfer, and meaning';
 const description =
-  'Answers for buyers of paraguascrypto.com: asking price $27,500, what paraguas means, how Escrow.com transfer works, and what is included in the sale.';
+  'Answers for prospective buyers of paraguascrypto.com: what paraguas means, how escrow closing works, companion domain pairing, and domain-only terms. Serious offers considered.';
 
 const jsonLd = graph([
   websiteNode(),
@@ -37,7 +37,7 @@ const jsonLd = graph([
     <p class="text-xs font-bold uppercase tracking-[2px] text-indigo-400">Buyers</p>
     <h1 class="section-header mt-3">Questions before you <span class="indigo-gradient">acquire the .com</span></h1>
     <p class="mt-4 text-lg text-zinc-400">
-      Straight answers. Asking price {SITE.askingPriceLabel}. Contact {SITE.acquisitionEmail}.
+      Straight answers. {SITE.askingLine}. Contact {SITE.acquisitionEmail}.
     </p>
 
     <div class="mt-10 divide-y divide-zinc-800 border-y border-zinc-800">
@@ -55,10 +55,13 @@ const jsonLd = graph([
     </div>
 
     <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-      <a href="/acquire/" class="inline-flex min-h-12 items-center justify-center rounded-3xl px-6 py-3 font-semibold text-white no-underline indigo-glow">
-        Submit an offer
+      <a href={ACQUISITION_MAILTO} class="inline-flex min-h-12 items-center justify-center rounded-3xl px-6 py-3 font-semibold text-white no-underline indigo-glow">
+        Email an inquiry
       </a>
-      <a href="/brand/" class="inline-flex min-h-12 items-center justify-center rounded-3xl border border-zinc-700 px-6 py-3 font-semibold text-zinc-200 no-underline">
+      <a href="/acquire/" class="inline-flex min-h-12 items-center justify-center rounded-3xl border border-zinc-700 px-6 py-3 font-semibold text-zinc-200 no-underline hover:text-white">
+        Acquisition overview
+      </a>
+      <a href="/brand/" class="inline-flex min-h-12 items-center justify-center rounded-3xl border border-zinc-700 px-6 py-3 font-semibold text-zinc-200 no-underline hover:text-white">
         Brand and pronunciation
       </a>
     </div>

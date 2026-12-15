@@ -8,7 +8,6 @@ interface Props {
   lang?: 'en' | 'es';
   robots?: string;
   jsonLd?: unknown;
-  preloadHero?: boolean;
 }
 
 const {
@@ -18,13 +17,12 @@ const {
   lang = 'en',
   robots = 'index, follow, max-image-preview:large',
   jsonLd,
-  preloadHero = false,
 } = Astro.props;
 
 const canonical = new URL(path, SITE.url).href;
 const ogLocale = lang === 'es' ? 'es_ES' : SITE.locale;
 const imageAlt =
-  'paraguascrypto.com for sale — premium .com meaning Crypto Umbrella, asking $27,500';
+  'paraguascrypto.com — Crypto Umbrella illustrative concept preview. Domain for sale; serious offers considered.';
 ---
 
 <meta charset="UTF-8" />
@@ -40,7 +38,6 @@ const imageAlt =
 <meta name="robots" content={robots} />
 <meta name="google-site-verification" content="tOv9vaQ0IQdk_Tr1ElwJZYp1ypRS5-HGtgaFbRdz78w" />
 <meta name="theme-color" content="#09090b" />
-<meta name="author" content="Desert Rich" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE.name} />
@@ -65,8 +62,5 @@ const imageAlt =
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-{preloadHero && <link rel="preload" as="image" href={OG_IMAGE} fetchpriority="high" />}
 
 {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

@@ -18,7 +18,7 @@ export default defineConfig({
         else if (url.endsWith('/acquire')) item.priority = 0.9;
         else if (url.endsWith('/es')) item.priority = 0.8;
         else item.priority = 0.7;
-        item.lastmod = '2026-09-27';
+        item.lastmod = '2026-12-14';
         return item;
       },
     }),

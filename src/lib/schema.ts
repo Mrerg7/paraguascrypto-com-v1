@@ -1,27 +1,8 @@
 import { OG_IMAGE, SITE } from '../consts';
 import type { Faq } from '../data/faq';
 
-const orgId = `${SITE.url}/#organization`;
 const siteId = `${SITE.url}/#website`;
 const productId = `${SITE.url}/#domain`;
-
-export function organizationNode() {
-  return {
-    '@type': 'Organization',
-    '@id': orgId,
-    name: 'Desert Rich',
-    url: SITE.url,
-    logo: OG_IMAGE,
-    email: SITE.acquisitionEmail,
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'sales',
-      email: SITE.acquisitionEmail,
-      availableLanguage: ['English', 'Spanish'],
-      url: `${SITE.url}/acquire/`,
-    },
-  };
-}
 
 export function websiteNode() {
   return {
@@ -31,7 +12,6 @@ export function websiteNode() {
     url: SITE.url,
     description: SITE.description,
     inLanguage: ['en-US', 'es'],
-    publisher: { '@id': orgId },
   };
 }
 
@@ -39,49 +19,17 @@ export function productNode() {
   return {
     '@type': 'Product',
     '@id': productId,
-    name: 'paraguascrypto.com',
-    description: SITE.description,
-    url: `${SITE.url}/acquire/`,
+    name: SITE.name,
+    description:
+      'paraguascrypto.com is a domain name offered for acquisition as a domain-only sale. Serious offers considered. Illustrative concept preview; not an operating business.',
+    url: SITE.url,
     category: 'Domain Name',
-    sku: 'paraguascrypto.com',
     brand: { '@type': 'Brand', name: SITE.name },
     image: OG_IMAGE,
     offers: {
       '@type': 'Offer',
       url: `${SITE.url}/acquire/`,
-      price: SITE.askingPrice.toFixed(2),
-      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      validFrom: '2026-01-01',
-      priceValidUntil: '2027-12-31',
-      seller: { '@id': orgId },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-        returnMethod: 'https://schema.org/ReturnByMail',
-        applicableCountry: 'US',
-        merchantReturnDays: 0,
-      },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 1,
-            maxValue: 5,
-            unitCode: 'd',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 0,
-            unitCode: 'd',
-          },
-        },
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
-      },
     },
   };
 }

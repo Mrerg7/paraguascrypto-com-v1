@@ -4,7 +4,7 @@ export const FAQS_EN: Faq[] = [
   {
     question: 'Is paraguascrypto.com for sale?',
     answer:
-      'Yes. paraguascrypto.com is available now for private acquisition. The asking price is $27,500 USD. Offers are reviewed by email at sales@desertrich.com.',
+      'Yes. paraguascrypto.com is available for private acquisition as a domain-only sale. Serious offers considered. Direct inquiries are reviewed by email at sales@desertrich.com.',
   },
   {
     question: 'What does paraguascrypto mean?',
@@ -12,34 +12,34 @@ export const FAQS_EN: Faq[] = [
       'Paraguas is the Spanish word for umbrella — protection, shelter, and coverage. It is not the country Paraguay. Paired with crypto, the name means Crypto Umbrella: one brand that covers risk, security, and a multi-product ecosystem.',
   },
   {
-    question: 'How do I buy the domain?',
+    question: 'How do I acquire the domain?',
     answer:
-      'Send an inquiry with your name, email, and offer. If terms are accepted, the transfer is opened on Escrow.com (or another escrow platform you both agree to). After funds clear, the seller pushes the domain and DNS control. Most .com pushes complete within a few business days.',
+      'Email sales@desertrich.com with your name, proposed offer, and intended use. Once terms are agreed, closing takes place through an escrow provider chosen by buyer and seller. After funds clear, the seller transfers the domain registration and DNS control.',
   },
   {
-    question: 'Can I offer less than $27,500?',
+    question: 'How is pricing handled?',
     answer:
-      'You can submit any serious offer. $27,500 is the asking price, not a public auction floor. Qualified buyers should include intended use and timeline so the seller can respond with a yes, a counter, or a pass.',
+      'The domain is offered on an offer-only basis with no public price posted. Serious offers considered. Qualified buyers are encouraged to include their proposed amount, intended use, and timeline so the seller can respond directly.',
   },
   {
     question: 'What is included in the sale?',
     answer:
-      'The sale is the domain name paraguascrypto.com only: full ownership transfer and DNS control. This website is a sales page, not a product, customer list, or operating business.',
+      'This is a domain-only sale covering the registration for paraguascrypto.com alone, with full ownership transfer and DNS control. This website is an illustrative concept preview, not an operating business, product, customer list, or service.',
   },
   {
-    question: 'Is the transfer protected?',
+    question: 'How is the transfer protected?',
     answer:
-      'Yes. Closings are handled through Escrow.com or the buyer’s preferred licensed escrow service. Do not wire funds directly. The domain is released after escrow confirms payment.',
+      'Closings are handled through an escrow provider chosen by buyer and seller. Do not send funds directly. The domain is transferred after escrow confirms cleared payment.',
   },
   {
-    question: 'Who should buy this name?',
+    question: 'Can paraguascrypto.com be acquired alongside cryptoparaguas.com?',
     answer:
-      'Teams building crypto insurance, custody, portfolio protection, multi-chain infrastructure, or a holding company that needs one umbrella brand. The .com is short enough to say, descriptive enough to own, and clear in Spanish-speaking markets.',
+      'Yes. The companion domain cryptoparaguas.com puts crypto first and closes on paraguas, offering matching bilingual brand coverage in both word orders. Inquiries for either name or the pair can be sent to sales@desertrich.com.',
   },
   {
     question: 'Do I need a trademark search?',
     answer:
-      'Yes. The seller does not warrant that the name is free of trademarks in your class or country. Buyers should run their own search before closing. The word paraguas is a common Spanish noun for umbrella.',
+      'Yes. The seller makes no representation or warranty regarding trademark clearance in any class or jurisdiction. Buyers should run their own independent search and consult qualified counsel before closing.',
   },
 ];
 
@@ -47,21 +47,21 @@ export const FAQS_ES: Faq[] = [
   {
     question: '¿paraguascrypto.com está en venta?',
     answer:
-      'Sí. El dominio está disponible para adquisición privada. El precio de salida es 27.500 USD. Las ofertas se revisan en sales@desertrich.com.',
+      'Sí. paraguascrypto.com está disponible para adquisición privada como venta únicamente del dominio. Se consideran ofertas serias por correo en sales@desertrich.com.',
   },
   {
     question: '¿Qué significa paraguascrypto?',
     answer:
-      'Paraguas es la palabra en español para umbrella: protección y cobertura. No es el país Paraguay. Con “crypto”, el nombre significa paraguas cripto: una marca que cubre riesgo, seguridad y varios productos bajo un mismo techo.',
+      'Paraguas es la palabra en español para umbrella: protección y cobertura. No es el país Paraguay. Con “crypto”, el nombre significa paraguas cripto: una marca que reúne riesgo, seguridad y varios productos bajo un mismo techo.',
   },
   {
-    question: '¿Cómo se compra?',
+    question: '¿Cómo se realiza la compra?',
     answer:
-      'Envíe su nombre, correo y oferta. Si hay acuerdo, la operación se abre en Escrow.com u otro escrow aceptado por ambas partes. Cuando los fondos se liberan, se hace el push del dominio y el control de DNS.',
+      'Envíe un correo a sales@desertrich.com con su nombre, oferta y uso previsto. Si hay acuerdo, el cierre se realiza mediante un proveedor de depósito en garantía elegido por comprador y vendedor. Una vez confirmados los fondos, se transfiere el registro del dominio y el control de DNS.',
   },
   {
-    question: '¿Puedo ofrecer menos de 27.500 USD?',
+    question: '¿Cómo se manejan las ofertas?',
     answer:
-      'Puede enviar una oferta seria. 27.500 USD es el precio de salida, no una subasta. Incluya el uso previsto y el plazo para recibir una respuesta concreta.',
+      'El dominio se ofrece sin precio público fijo; se consideran ofertas serias. Incluya su propuesta, el uso previsto y el plazo para recibir una respuesta directa.',
   },
 ];

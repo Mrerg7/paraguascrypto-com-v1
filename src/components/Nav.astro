@@ -11,19 +11,26 @@ const es = lang === 'es';
 const links = es
   ? [
       { href: '/es/#significado', label: 'El nombre' },
-      { href: '/es/#precio', label: 'Precio' },
+      { href: '/es/#detalles', label: 'Detalles' },
       { href: '/faq/', label: 'FAQ' },
-      { href: '/acquire/', label: 'Comprar' },
+      { href: '/acquire/', label: 'Adquirir' },
+      { href: '/legal/', label: 'Aviso legal' },
     ]
   : [
       { href: '/#meaning', label: 'The Name' },
-      { href: '/#why-premium', label: 'Why Premium' },
-      { href: '/faq/', label: 'FAQ' },
+      { href: '/#why-this-name', label: 'Why This Name' },
       { href: '/brand/', label: 'The Brand' },
+      { href: '/faq/', label: 'FAQ' },
+      { href: '/legal/', label: 'Legal' },
     ];
+
+const langHref = es ? '/' : '/es/';
+const langLabel = es ? 'English' : 'Español';
+const ctaHref = es ? '/es/#consultar' : '/acquire/';
+const ctaLabel = es ? 'Consultar ahora' : 'Inquire to acquire';
 ---
 
-<nav id="nav" class="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800 transition-all duration-300">
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800 bg-zinc-950/85 backdrop-blur-md transition-all duration-300">
   <div class="max-w-screen-xl mx-auto">
     <div class="flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
       <a href={es ? '/es/' : '/'} class="flex min-w-0 items-center gap-x-2.5 no-underline">
@@ -44,13 +51,13 @@ const links = es
 
       <div class="flex items-center gap-x-2">
         <a
-          href={es ? '/es/#consultar' : '/acquire/'}
+          href={ctaHref}
           class="hidden min-h-11 items-center rounded-3xl px-4 py-2.5 text-sm font-semibold text-white no-underline indigo-glow sm:inline-flex"
         >
           {es ? 'Consultar' : 'Inquire'}
         </a>
         <a
-          href={es ? '/' : '/es/'}
+          href={langHref}
           class="hidden min-h-11 items-center rounded-3xl border border-zinc-700 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-300 no-underline hover:text-white sm:inline-flex"
           hrefLang={es ? 'en' : 'es'}
         >
@@ -58,9 +65,11 @@ const links = es
         </a>
         <button
           id="mobile-menu-btn"
+          type="button"
           class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border-0 bg-transparent text-zinc-300 lg:hidden"
           aria-label={es ? 'Abrir menú' : 'Open menu'}
           aria-expanded="false"
+          aria-controls="mobile-sheet"
         >
           <Icon name="bars" class="h-5 w-5" />
         </button>
@@ -69,58 +78,43 @@ const links = es
   </div>
 </nav>
 
-<script define:vars={{ links, es }}>
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    if (!nav) return;
-    nav.classList.toggle('nav-scrolled', window.scrollY > 30);
-    nav.classList.toggle('shadow-xl', window.scrollY > 30);
-  });
+<div id="mobile-sheet" class="fixed inset-0 z-[90] hidden flex-col bg-zinc-950/98 px-6 pb-28 pt-6 text-xl" hidden>
+  <div class="mb-6 flex items-center justify-between">
+    <span class="text-sm uppercase tracking-[0.2em] text-zinc-500">Menu</span>
+    <button type="button" id="mobile-close-btn" class="h-11 w-11 text-3xl leading-none text-zinc-300" aria-label="Close">&times;</button>
+  </div>
+  {links.map((link) => (
+    <a href={link.href} class="border-b border-zinc-800 py-4 text-zinc-100 no-underline">{link.label}</a>
+  ))}
+  <a href={langHref} class="border-b border-zinc-800 py-4 text-zinc-100 no-underline" hrefLang={es ? 'en' : 'es'}>{langLabel}</a>
+  <a href={ctaHref} class="mt-8 block rounded-3xl py-4 text-center font-semibold text-white no-underline indigo-glow">{ctaLabel}</a>
+</div>
 
-  const mobileBtn = document.getElementById('mobile-menu-btn');
-  if (mobileBtn) {
-    mobileBtn.addEventListener('click', () => {
-      const existing = document.getElementById('mobile-sheet');
-      if (existing) {
-        existing.remove();
-        mobileBtn.setAttribute('aria-expanded', 'false');
-        return;
-      }
-
-      const sheet = document.createElement('div');
-      sheet.id = 'mobile-sheet';
-      sheet.className = 'fixed inset-0 z-[90] flex flex-col bg-zinc-950/98 px-6 pb-28 pt-6 text-xl';
-      const items = links
-        .map(
-          (link) =>
-            `<a href="${link.href}" class="border-b border-zinc-800 py-4 text-zinc-100 no-underline">${link.label}</a>`,
-        )
-        .join('');
-      const langHref = es ? '/' : '/es/';
-      const langLabel = es ? 'English' : 'Español';
-      const ctaHref = es ? '/es/#consultar' : '/acquire/';
-      const ctaLabel = es ? 'Consultar ahora' : 'Inquire to acquire';
-      sheet.innerHTML = `
-        <div class="mb-6 flex items-center justify-between">
-          <span class="text-sm uppercase tracking-[0.2em] text-zinc-500">Menu</span>
-          <button type="button" class="close-sheet h-11 w-11 text-3xl leading-none text-zinc-300" aria-label="Close">&times;</button>
-        </div>
-        ${items}
-        <a href="${langHref}" class="border-b border-zinc-800 py-4 text-zinc-100 no-underline">${langLabel}</a>
-        <a href="${ctaHref}" class="mt-8 block rounded-3xl py-4 text-center font-semibold text-white no-underline indigo-glow">${ctaLabel}</a>
-      `;
-      document.body.appendChild(sheet);
-      mobileBtn.setAttribute('aria-expanded', 'true');
-      sheet.querySelector('.close-sheet')?.addEventListener('click', () => {
-        sheet.remove();
-        mobileBtn.setAttribute('aria-expanded', 'false');
-      });
-      sheet.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          sheet.remove();
-          mobileBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
+<script is:inline>
+  (function () {
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (!nav) return;
+      nav.classList.toggle('nav-scrolled', window.scrollY > 30);
+      nav.classList.toggle('shadow-xl', window.scrollY > 30);
     });
-  }
+
+    const btn = document.getElementById('mobile-menu-btn');
+    const sheet = document.getElementById('mobile-sheet');
+    const closeBtn = document.getElementById('mobile-close-btn');
+    if (!btn || !sheet) return;
+
+    const setOpen = (open) => {
+      sheet.hidden = !open;
+      sheet.classList.toggle('hidden', !open);
+      sheet.classList.toggle('flex', open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+
+    btn.addEventListener('click', () => setOpen(sheet.hidden));
+    closeBtn?.addEventListener('click', () => setOpen(false));
+    sheet.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+  })();
 </script>
