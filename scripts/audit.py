@@ -176,7 +176,7 @@ if re.search(r"imagedelivery\.net|fonts\.googleapis\.com|fonts\.gstatic\.com", j
 
 for f in [
     "index.html", "404.html", "robots.txt", "sitemap-index.xml", "_headers", "_redirects",
-    "og-paraguascrypto-com.jpg", "favicon.svg", "llms.txt",
+    "og-paraguascrypto-com.jpg", "hero-paraguascrypto.jpg", "favicon.svg", "llms.txt",
     "acquire/index.html", "brand/index.html", "faq/index.html", "legal/index.html", "es/index.html",
     "fonts/Inter-Variable-Latin.woff2", "fonts/Switzer-Variable.woff2",
 ]:

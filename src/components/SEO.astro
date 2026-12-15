@@ -8,6 +8,7 @@ interface Props {
   lang?: 'en' | 'es';
   robots?: string;
   jsonLd?: unknown;
+  preloadHero?: boolean;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   lang = 'en',
   robots = 'index, follow, max-image-preview:large',
   jsonLd,
+  preloadHero = false,
 } = Astro.props;
 
 const canonical = new URL(path, SITE.url).href;
@@ -62,5 +64,6 @@ const imageAlt =
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/favicon.svg" />
 <link rel="manifest" href="/site.webmanifest" />
+{preloadHero && <link rel="preload" as="image" href="/hero-paraguascrypto.jpg" fetchpriority="high" />}
 
 {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

@@ -98,11 +98,11 @@
   .hero-bg {
     background-color: #09090b;
     background-image:
-      radial-gradient(ellipse 80% 60% at 72% 18%, rgba(99, 102, 241, 0.22), transparent 68%),
-      radial-gradient(ellipse 60% 50% at 15% 85%, rgba(79, 70, 229, 0.14), transparent 65%),
-      linear-gradient(180deg, rgba(9, 9, 11, 0.2) 0%, rgba(9, 9, 11, 0.95) 100%),
-      radial-gradient(rgba(129, 140, 248, 0.08) 1px, transparent 1px);
-    background-size: auto, auto, auto, 28px 28px;
+      linear-gradient(rgba(9, 9, 11, 0.62), rgba(9, 9, 11, 0.88)),
+      url('/hero-paraguascrypto.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
   }
 
   .reason-card,
@@ -117,6 +117,10 @@
 }
 
 @media (min-width: 1024px) {
+  .hero-bg {
+    background-attachment: fixed;
+  }
+
   .reason-card:hover,
   .use-case-card:hover {
     transform: translateY(-4px);
@@ -127,6 +131,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-bg {
+    background-attachment: scroll;
   }
 
   .reason-card,
